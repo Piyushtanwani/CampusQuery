@@ -23,8 +23,8 @@ Thank you for your interest in contributing! This guide covers local setup, codi
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Piyushtanwani/mcp-server.git
-cd mcp-server
+git clone https://github.com/Piyushtanwani/campusQuery.git
+cd campusQuery
 ```
 
 ### 2. Virtual Environment
