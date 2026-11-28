@@ -131,6 +131,12 @@ ALTER TABLE library_books
 CREATE INDEX IF NOT EXISTS idx_library_books_search_vector
     ON library_books USING GIN (search_vector);
 
+CREATE INDEX IF NOT EXISTS idx_library_books_title_trgm
+    ON library_books USING GIN (title gin_trgm_ops);
+
+CREATE INDEX IF NOT EXISTS idx_library_books_author_trgm
+    ON library_books USING GIN (author_editor gin_trgm_ops);
+
 -- Optional: index on acc_no for direct lookups
 CREATE INDEX IF NOT EXISTS idx_library_books_acc_no
     ON library_books (acc_no);
@@ -247,6 +253,9 @@ ALTER TABLE doctoral_scholars
 
 CREATE INDEX IF NOT EXISTS idx_doctoral_scholars_search_vector
     ON doctoral_scholars USING GIN (search_vector);
+
+CREATE INDEX IF NOT EXISTS idx_doctoral_scholars_name_trgm
+    ON doctoral_scholars USING GIN (name gin_trgm_ops);
 
 -- =============================================================================
 -- Feedback Table
@@ -371,6 +380,7 @@ ALTER TABLE timetables
 
 CREATE INDEX IF NOT EXISTS idx_timetables_search_vector ON timetables USING GIN (search_vector);
 CREATE INDEX IF NOT EXISTS idx_timetables_faculty ON timetables (faculty_name, day_of_week);
+CREATE INDEX IF NOT EXISTS idx_timetables_faculty_trgm ON timetables USING GIN (faculty_name gin_trgm_ops);
 CREATE INDEX IF NOT EXISTS idx_timetables_course ON timetables (course_code, day_of_week);
 
 -- =============================================================================
