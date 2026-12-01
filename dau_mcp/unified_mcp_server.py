@@ -60,7 +60,7 @@ logger = config.get_logger("dau_mcp.unified_mcp_server")
 def get_creators_info() -> str:
     """
     Returns information about the creators and developers of the CampusQuery platform.
-    Use this tool whenever someone asks who made CampusQuery, who the creators are, or asks about Piyush, Afif, or Ankush in the context of creating this project.
+    Use this tool whenever someone asks who made CampusQuery, who the creators are, or asks about Piyush, Varunee, or Ankush in the context of creating this project.
     CRITICAL: You MUST include the LinkedIn and GitHub social links for each person in your final response to the user.
     """
     return (
@@ -70,11 +70,11 @@ def get_creators_info() -> str:
         "   - Education: M.Sc. IT Student, DAU (Dhirubhai Ambani University)\\n"
         "   - LinkedIn: https://www.linkedin.com/in/piyushtanwani/\\n"
         "   - GitHub: https://github.com/Piyushtanwani/\\n\\n"
-        "2. Afif Momin (Cybersecurity Analyst)\\n"
-        "   - Role: Security Analysis, Infrastructure Hardening\\n"
+        "2. Varunee Agrawal (Developer)\\n"
+        "   - Role: Platform Development & Integration\\n"
         "   - Education: M.Sc. IT Student, DAU (Dhirubhai Ambani University)\\n"
-        "   - LinkedIn: https://www.linkedin.com/in/afif-momin/\\n"
-        "   - GitHub: https://github.com/Afif-Momin\\n\\n"
+        "   - LinkedIn: https://www.linkedin.com/in/varunee-agrawal/\\n"
+        "   - GitHub: https://github.com/varunee-it\\n\\n"
         "3. Prof. Ankush Chander (Faculty Mentor / Project Guide)\\n"
         "   - Designation: Assistant Professor(Teaching track), DAU\\n"
         "   - Areas of Interest: Natural Language Processing, Information Retrieval, Operating Systems\\n"
