@@ -10,6 +10,7 @@ from psycopg2.extras import RealDictCursor
 
 from core import config
 from core.database import db_connection
+from api.services.name_matching import MIN_QUERY_LENGTH
 from api.services.pagination import envelope
 
 logger = config.get_logger("api.services.library_service")
@@ -44,11 +45,13 @@ class LibraryService:
 
         books = []
         total = 0
+        fuzzy_notice = ""
+        cleaned = query.strip()
         try:
             with db_connection() as conn:
                 with conn.cursor(cursor_factory=RealDictCursor) as cur:
                     # Parse the search string to a tsquery
-                    words = [w for w in query.strip().split() if w]
+                    words = [w for w in cleaned.split() if w]
                     tsquery = " & ".join([f"{w}:*" for w in words])
 
                     sql = """
@@ -62,6 +65,35 @@ class LibraryService:
                     cur.execute(sql, (tsquery, tsquery, limit, offset))
                     rows = cur.fetchall()
                     total = rows[0]["total"] if rows else 0
+
+                    # Trigram similarity fallback when full-text returns nothing
+                    if not rows and offset == 0 and len(cleaned) >= MIN_QUERY_LENGTH:
+                        cur.execute(
+                            "SELECT set_config('pg_trgm.word_similarity_threshold', %s, %s);",
+                            ("0.35", True),
+                        )
+                        trgm_sql = """
+                            SELECT acc_no, title, author_editor, place_publisher, year, isbn
+                            FROM library_books
+                            WHERE %s <%% title OR %s <%% author_editor
+                            ORDER BY GREATEST(
+                                word_similarity(%s, COALESCE(title, '')),
+                                word_similarity(%s, COALESCE(author_editor, ''))
+                            ) DESC,
+                            title ASC
+                            LIMIT %s
+                        """
+                        cur.execute(
+                            trgm_sql,
+                            (cleaned, cleaned, cleaned, cleaned, min(limit, 5)),
+                        )
+                        rows = cur.fetchall()
+                        total = len(rows)
+                        if rows:
+                            fuzzy_notice = (
+                                f"No exact library match for '{cleaned}'. "
+                                "Showing closest matching titles/authors (did you mean one of these?):"
+                            )
 
                     for r in rows:
                         books.append({
@@ -77,7 +109,11 @@ class LibraryService:
             raise
 
         logger.info(f"Local DB search returned {len(books)}/{total} results for query={query!r}")
-        return envelope(books, total, offset)
+        res = envelope(books, total, offset)
+        if fuzzy_notice:
+            res["fuzzy_match"] = True
+            res["notice"] = fuzzy_notice
+        return res
 
     async def get_book_details(self, biblionumber: str) -> dict:
         """
