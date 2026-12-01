@@ -7,7 +7,13 @@ from typing import Any, Dict, List, Optional
 from core import config
 from core.database import db_connection
 from api.services.retrieval import PostgresFullTextRetriever
-from api.services.name_matching import find_similar_names, fuzzy_match_notice
+from api.services.name_matching import (
+    did_you_mean_message,
+    find_similar_names,
+    fuzzy_match_notice,
+    pick_best_token_candidate,
+    suggest_across_directories,
+)
 
 logger = config.get_logger("api.services.faculty_service")
 
@@ -110,6 +116,9 @@ def search_faculty_db(query: str, error_on_empty: bool = True) -> Optional[str]:
 
         if not records:
             if error_on_empty:
+                combined = suggest_across_directories(query, limit=5)
+                if combined:
+                    return did_you_mean_message(query.strip(), combined, "faculty, staff, or scholar")
                 return (
                     f"I couldn't find any faculty or staff members matching "
                     f"**'{query}'** in our records.\n\n"
@@ -188,15 +197,11 @@ def get_faculty_details_db(name_or_email: str, error_on_empty: bool = True) -> O
                             params,
                         )
                         candidates = cursor.fetchall()
-                        if candidates:
-                            row = max(
-                                candidates,
-                                key=lambda r: sum(1 for t in tokens if t in r[0].lower()),
-                            )
-                            if row[0].strip().lower() != name_or_email.strip().lower():
-                                fuzzy_notice = fuzzy_match_notice(
-                                    name_or_email.strip(), row[0]
-                                ) + "\n"
+                        row = pick_best_token_candidate(name_or_email, candidates)
+                        if row and row[0].strip().lower() != name_or_email.strip().lower():
+                            fuzzy_notice = fuzzy_match_notice(
+                                name_or_email.strip(), row[0]
+                            ) + "\n"
 
                 # Trigram similarity fallback — last resort, and the only other
                 # path here whose answer may be a different name than was asked
@@ -224,6 +229,9 @@ def get_faculty_details_db(name_or_email: str, error_on_empty: bool = True) -> O
 
                 if not row:
                     if error_on_empty:
+                        combined = suggest_across_directories(name_or_email, limit=5, cursor=cursor)
+                        if combined:
+                            return did_you_mean_message(name_or_email.strip(), combined, "faculty, staff, or scholar")
                         return f"Could not find any faculty member matching '{name_or_email}'."
                     return None
 

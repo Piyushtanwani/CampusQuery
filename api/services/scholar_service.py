@@ -1,6 +1,12 @@
 from typing import List, Dict, Any
 from core.database import db_connection
 
+from api.services.name_matching import (
+    did_you_mean_message,
+    find_similar_names,
+    fuzzy_match_notice,
+    suggest_similar_names,
+)
 from api.services.pagination import envelope as _envelope
 
 
@@ -80,20 +86,67 @@ def search_scholars(query: str, limit: int = 10, status: str = "all", offset: in
                 LIMIT %s OFFSET %s
             """, (clean_query, clean_query, f"%{clean_query}%", clean_query, limit, offset))
             rows = cur.fetchall()
-            total = rows[0][8] if rows else 0
-            return _envelope([
-                {
-                    "id": r[0],
-                    "name": r[1],
-                    "advisor": r[2],
-                    "thesis_topic": r[3],
-                    "year_of_joining": r[4],
-                    "year_of_graduation": r[5] or None,
-                    "status": r[6],
-                    "match_via": "direct" if r[7] else "advisor_specialization",
-                }
-                for r in rows
-            ], total, offset)
+            if rows:
+                total = rows[0][8]
+                return _envelope([
+                    {
+                        "id": r[0],
+                        "name": r[1],
+                        "advisor": r[2],
+                        "thesis_topic": r[3],
+                        "year_of_joining": r[4],
+                        "year_of_graduation": r[5] or None,
+                        "status": r[6],
+                        "match_via": "direct" if r[7] else "advisor_specialization",
+                    }
+                    for r in rows
+                ], total, offset)
+
+            if offset == 0:
+                similar_names = find_similar_names(
+                    "doctoral_scholars", clean_query, limit=min(limit, 3), cursor=cur
+                )
+                if similar_names:
+                    cur.execute(f"""
+                        SELECT s.id, s.name, s.advisor, s.thesis_topic, s.year_of_joining,
+                               s.year_of_graduation,
+                               CASE WHEN COALESCE(s.year_of_graduation, '') = ''
+                                    THEN 'current' ELSE 'graduated' END AS status
+                        FROM doctoral_scholars s
+                        WHERE s.name = ANY(%s) {status_clause}
+                        ORDER BY (COALESCE(s.year_of_graduation, '') = '') DESC, s.name ASC
+                        LIMIT %s;
+                    """, (list(similar_names), limit))
+                    fuzzy_rows = cur.fetchall()
+                    if fuzzy_rows:
+                        items = [
+                            {
+                                "id": r[0],
+                                "name": r[1],
+                                "advisor": r[2],
+                                "thesis_topic": r[3],
+                                "year_of_joining": r[4],
+                                "year_of_graduation": r[5] or None,
+                                "status": r[6],
+                                "match_via": "fuzzy_name",
+                            }
+                            for r in fuzzy_rows
+                        ]
+                        res = _envelope(items, len(items), offset)
+                        res["fuzzy_match"] = True
+                        res["notice"] = fuzzy_match_notice(clean_query, items[0]["name"])
+                        return res
+
+                suggestions = suggest_similar_names(
+                    "doctoral_scholars", clean_query, limit=5, cursor=cur
+                )
+                if suggestions:
+                    res = _envelope([], 0, offset)
+                    res["suggestions"] = suggestions
+                    res["notice"] = did_you_mean_message(clean_query, suggestions, "PhD scholar")
+                    return res
+
+            return _envelope([], 0, offset)
 
 def get_scholar_by_id(scholar_id) -> Dict[str, Any]:
     """Fetch one scholar by numeric id, or by name when callers (LLM tool calls)
@@ -115,10 +168,37 @@ def get_scholar_by_id(scholar_id) -> Dict[str, Any]:
                 LIMIT 1
             """, (param,))
             row = cur.fetchone()
+            notice = ""
+            if not row and not ident.isdigit():
+                for candidate in find_similar_names(
+                    "doctoral_scholars", ident, limit=1, cursor=cur
+                ):
+                    cur.execute("""
+                        SELECT id, name, image_url, year_of_joining, year_of_graduation,
+                               advisor, thesis_topic, areas_of_research, publications,
+                               awards, post_phd_employment, personal_webpage, scraped_at
+                        FROM doctoral_scholars
+                        WHERE name = %s
+                        LIMIT 1
+                    """, (candidate,))
+                    row = cur.fetchone()
+                    if row:
+                        notice = fuzzy_match_notice(ident, row[1])
+                        break
+
             if not row:
+                if not ident.isdigit():
+                    suggestions = suggest_similar_names(
+                        "doctoral_scholars", ident, limit=5, cursor=cur
+                    )
+                    if suggestions:
+                        return {
+                            "error": did_you_mean_message(ident, suggestions, "PhD scholar"),
+                            "suggestions": suggestions,
+                        }
                 return {}
-                
-            return {
+
+            result = {
                 "id": row[0],
                 "name": row[1],
                 "image_url": row[2],
@@ -133,3 +213,7 @@ def get_scholar_by_id(scholar_id) -> Dict[str, Any]:
                 "personal_webpage": row[11],
                 "scraped_at": str(row[12])
             }
+            if notice:
+                result["fuzzy_match"] = True
+                result["notice"] = notice
+            return result

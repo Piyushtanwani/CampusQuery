@@ -141,7 +141,7 @@ class TestSearchBooks:
         cur = mock_db(mocker, fetchall=[])
         await LibraryService().search_books("data structures")
 
-        _sql, params = cur.execute.call_args.args
+        _sql, params = cur.execute.call_args_list[0].args
         assert params[0] == "data:* & structures:*"
 
     @pytest.mark.asyncio

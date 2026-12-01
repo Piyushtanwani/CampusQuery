@@ -496,6 +496,8 @@ def create_app() -> FastAPI:
     # POST to the endpoint instead of opening the legacy SSE stream. Mounted
     # beside the SSE app so existing /mcp/sse consumers keep working.
     logger.info("Mounting FastMCP Streamable HTTP endpoint at /mcp-streamable/mcp")
+    if getattr(getattr(mcp, "_session_manager", None), "_has_started", False):
+        mcp._session_manager = None
     app.mount("/mcp-streamable", MCPAuthMiddleware(mcp.streamable_http_app()))
 
     # Starlette does not run a mounted sub-app's lifespan, so the Streamable

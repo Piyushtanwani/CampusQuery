@@ -7,6 +7,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(
 from core.database import db_connection
 from api.services import venue_service
 from api.services.caller_identity import CallerIdentity
+from api.services.name_matching import find_similar_names, suggest_similar_names
 
 DAY_ORDER_SQL = """
     CASE day_of_week
@@ -35,6 +36,10 @@ def resolve_faculty(faculty_name: str) -> List[str]:
         with conn.cursor() as cur:
             cur.execute(query, (f"%{faculty_name}%",))
             matches = [r[0] for r in cur.fetchall()]
+            if not matches:
+                matches = find_similar_names("timetables", faculty_name, limit=3, cursor=cur)
+            if not matches:
+                matches = suggest_similar_names("timetables", faculty_name, limit=5, cursor=cur)
 
     # An exact (case-insensitive) hit wins even when it is also a substring of
     # longer rows. Without this, picking one of the candidates we just offered
