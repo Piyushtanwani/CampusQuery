@@ -543,7 +543,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (homeBtn) homeBtn.addEventListener("click", () => {
             if (appContainer) appContainer.style.display = "none";
             const landingView = document.getElementById("landing-view");
-            if (landingView) landingView.style.display = "block";
+            if (landingView) landingView.style.display = "flex";
             localStorage.setItem("dau_buddy_view", "landing");
         });
     }
@@ -579,7 +579,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tabClaude) {
         if (tabClaude) tabClaude.addEventListener("click", () => {
             resetTabs();
-            tabClaude.style.background = "#4f46e5";
+            tabClaude.style.background = "#0f766e";
             tabClaude.style.color = "white";
             contentClaude.style.display = "block";
         });
@@ -588,7 +588,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tabCursor) {
         if (tabCursor) tabCursor.addEventListener("click", () => {
             resetTabs();
-            tabCursor.style.background = "#4f46e5";
+            tabCursor.style.background = "#0f766e";
             tabCursor.style.color = "white";
             contentCursor.style.display = "block";
         });
@@ -597,7 +597,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (tabOpenCode) {
         if (tabOpenCode) tabOpenCode.addEventListener("click", () => {
             resetTabs();
-            tabOpenCode.style.background = "#4f46e5";
+            tabOpenCode.style.background = "#0f766e";
             tabOpenCode.style.color = "white";
             contentOpenCode.style.display = "block";
         });

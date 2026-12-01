@@ -22,7 +22,7 @@ body {
 
 .dashboard-header h1 {
     font-size: 28px;
-    color: #4f46e5;
+    color: #0f766e;
     margin: 0;
     font-family: 'Outfit', sans-serif;
     font-weight: 800;
@@ -48,14 +48,14 @@ body {
 
 .metric-card:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.1);
+    box-shadow: 0 8px 20px rgba(15, 118, 110, 0.1);
 }
 
 .metric-icon {
     font-size: 28px;
-    color: #4f46e5;
+    color: #0f766e;
     margin-right: 20px;
-    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(6, 182, 212, 0.1) 100%);
+    background: rgba(15, 118, 110, 0.08);
     width: 56px;
     height: 56px;
     border-radius: 12px;
@@ -192,16 +192,16 @@ body {
 }
 
 .feedback-tab:hover {
-    background: rgba(79, 70, 229, 0.06);
-    color: #4f46e5;
+    background: rgba(15, 118, 110, 0.06);
+    color: #0f766e;
     border-color: #a5b4fc;
 }
 
 .feedback-tab.active {
-    background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
+    background: #0f766e;
     color: white;
     border-color: transparent;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
 }
 
 .feedback-grid {
@@ -263,7 +263,7 @@ body {
 
 .feedback-meta i {
     width: 16px;
-    color: #4f46e5;
+    color: #0f766e;
 }
 
 .feedback-actions {

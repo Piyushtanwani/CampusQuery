@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="/assets/favicon.png">
+    <link rel="icon" href="/assets/favicon.png?v=2">
     <title>CampusQuery</title>
     <meta name="description" content="CampusQuery — Dhirubhai Ambani University AI Assistant & Knowledge Portal">
 
@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
         rel="stylesheet">
 
     <!-- FontAwesome -->
@@ -22,7 +22,7 @@
     <script src="https://accounts.google.com/gsi/client" async defer></script>
 
     <!-- Stylesheet -->
-    <link rel="stylesheet" href="/css/style.css?v=6">
+    <link rel="stylesheet" href="/css/style.css?v=7">
 </head>
 
 <body>
@@ -31,7 +31,7 @@
         <div class="top-accent-bar"></div>
         <nav class="landing-nav">
             <a href="/" class="nav-brand">
-                <div class="cq-logo-mark"><i class="fa-solid fa-bolt-lightning"></i></div>
+                <div class="cq-logo-mark">CQ</div>
                 <span class="cq-brand-name">Campus<span class="cq-brand-accent">Query</span></span>
             </a>
             <div class="nav-links" style="display: flex; gap: 10px; align-items: center;">
@@ -47,15 +47,15 @@
                             style="font-size: 10px;"></i>
                     </button>
                     <div class="community-dropdown-menu">
-                        <a href="https://github.com/Piyushtanwani/mcp-server/blob/Main/docs/contribution.md#contributing-to-campusquery-mcp-server"
+                        <a href="https://github.com/Piyushtanwani/campusQuery/blob/Main/docs/contribution.md#contributing-to-campusquery-mcp-server"
                             target="_blank" class="community-dropdown-item">
                             <i class="fa-brands fa-github" style="width: 16px; text-align: center;"></i> Contribute
                         </a>
-                        <a href="https://github.com/Piyushtanwani/mcp-server/issues/new/choose" target="_blank"
+                        <a href="https://github.com/Piyushtanwani/campusQuery/issues/new/choose" target="_blank"
                             class="community-dropdown-item">
                             <i class="fa-solid fa-bug" style="width: 16px; text-align: center;"></i> Raise an issue
                         </a>
-                        <a href="https://github.com/Piyushtanwani/mcp-server" target="_blank"
+                        <a href="https://github.com/Piyushtanwani/campusQuery" target="_blank"
                             class="community-dropdown-item">
                             <i class="fa-solid fa-star" style="width: 16px; text-align: center;"></i> Leave a star
                         </a>
@@ -113,54 +113,97 @@
         </nav>
 
         <header class="landing-hero">
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <i class="fa-solid fa-sparkles"></i> Intelligent Campus Knowledge Engine &bull; Fast &amp; Structured
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        DHIRUBHAI AMBANI UNIVERSITY &middot; CAMPUS DATA &amp; MCP
+                    </div>
+                    <h1>Instant answers for <span class="hero-type-line"><span class="hero-highlight"
+                                id="typewriter">Campus Intelligence</span><span class="cursor">|</span></span></h1>
+                    <p>Query faculty timetables, free classrooms, library holdings, and academic regulations from web
+                        chat or directly inside Cursor, Claude, and Windsurf.</p>
+                    <div class="hero-actions">
+                        <a href="/chat" class="hero-btn primary"><i class="fa-regular fa-comment-dots"
+                                style="margin-right: 8px;"></i> Open Campus Chat</a>
+                        <a href="/api-keys" class="hero-btn secondary"><i class="fa-solid fa-terminal"
+                                style="margin-right: 8px;"></i> Connect MCP Server</a>
+                        <button type="button" class="hero-btn ghost hero-share-btn" data-share>
+                            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
+                            <span>Share</span>
+                        </button>
+                    </div>
+                    <div class="hero-quick-prompts">
+                        <span>Try asking:</span>
+                        <a href="/chat?prompt=Which%20classrooms%20are%20free%20right%20now%3F" class="quick-pill">Free
+                            classrooms now</a>
+                        <a href="/chat?prompt=When%20is%20the%20next%20holiday%3F" class="quick-pill">Next holiday</a>
+                        <a href="/chat?prompt=Find%20me%20a%20book%20on%20Machine%20Learning" class="quick-pill">ML
+                            library books</a>
+                        <a href="/chat?prompt=What%20is%20the%20minimum%20CPI%20required%20for%20BTech%20graduation%3F"
+                            class="quick-pill">B.Tech CPI rules</a>
+                    </div>
                 </div>
-                <h1>Instant Answers for <br><span class="hero-highlight" id="typewriter">Campus Intelligence</span><span class="cursor">|</span></h1>
-                <p>Connect your favorite AI editors (Cursor, Windsurf, Claude) or query institutional data directly. Real-time access to faculty timetables, free classrooms, library catalog, and academic rules.</p>
-                <div class="hero-actions">
-                    <a href="/chat" class="hero-btn primary"><i class="fa-solid fa-comments" style="margin-right: 8px;"></i> Open Campus Chat</a>
-                    <a href="/api-keys" class="hero-btn secondary"><i class="fa-solid fa-plug" style="margin-right: 8px;"></i> Connect MCP Server</a>
-                    <button type="button" class="hero-btn secondary hero-share-btn" data-share>
-                        <i class="fa-solid fa-share-nodes" aria-hidden="true"></i>
-                        <span>Share CampusQuery</span>
-                    </button>
-                </div>
-                <div class="hero-quick-prompts">
-                    <span>Popular Queries:</span>
-                    <a href="/chat?prompt=Which%20classrooms%20are%20free%20right%20now%3F" class="quick-pill"><i class="fa-solid fa-building"></i> Free Classrooms</a>
-                    <a href="/chat?prompt=When%20is%20the%20next%20holiday%3F" class="quick-pill"><i class="fa-solid fa-calendar-day"></i> Next Holiday</a>
-                    <a href="/chat?prompt=Find%20me%20a%20book%20on%20Machine%20Learning" class="quick-pill"><i class="fa-solid fa-book"></i> Library Books</a>
-                    <a href="/chat?prompt=What%20is%20the%20minimum%20CPI%20required%20for%20BTech%20graduation%3F" class="quick-pill"><i class="fa-solid fa-graduation-cap"></i> CPI Rules</a>
+
+                <div class="hero-preview-card" aria-hidden="true">
+                    <div class="preview-header">
+                        <div class="preview-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <div class="preview-title">campusquery &mdash; campusquery.com</div>
+                        <div class="preview-status">Live</div>
+                    </div>
+                    <div class="preview-body">
+                        <div class="preview-msg preview-user">
+                            <span class="preview-role">You</span>
+                            <p>Which lecture halls are free right now and when is the next academic holiday?</p>
+                        </div>
+                        <div class="preview-tool-call">
+                            <code>find_free_venues()</code>
+                            <code>get_next_holiday()</code>
+                        </div>
+                        <div class="preview-msg preview-assistant">
+                            <span class="preview-role">CampusQuery</span>
+                            <div class="preview-result">
+                                <div class="preview-row">
+                                    <strong>Available Venues</strong>
+                                    <span>CEP-102, CEP-108, LT-2</span>
+                                </div>
+                                <div class="preview-row">
+                                    <strong>Next Holiday</strong>
+                                    <span>Listed on Academic Calendar</span>
+                                </div>
+                                <div class="preview-source">Source: DAU Timetable &amp; Academic Calendar DB</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </header>
 
         <section class="landing-features">
             <div class="feature-card">
-                <span class="feat-tag">Live RAG</span>
                 <div class="feat-icon"><i class="fa-solid fa-database"></i></div>
                 <h3>Unified Institutional Data</h3>
-                <p>Live-synchronized access across faculty directories, PhD scholars, weekly timetables, and 28,000+ library records.</p>
+                <p>Synchronized access across faculty directories, PhD scholars, weekly timetables, and 28,000+ library
+                    catalog records.</p>
             </div>
             <div class="feature-card">
-                <span class="feat-tag">Zero Trust</span>
                 <div class="feat-icon"><i class="fa-solid fa-shield-halved"></i></div>
-                <h3>Role-Based Security</h3>
-                <p>Automatic role validation (Student, Faculty, Staff) via institutional Google Sign-In guarantees secure data privacy.</p>
+                <h3>Role-Based Access</h3>
+                <p>Institutional Google Sign-In validates Student, Faculty, and Staff roles automatically with scoped
+                    API key permissions.</p>
             </div>
             <div class="feature-card">
-                <span class="feat-tag">FastMCP SSE</span>
                 <div class="feat-icon"><i class="fa-solid fa-plug"></i></div>
                 <h3>Native MCP Integration</h3>
-                <p>Seamlessly query within Cursor, Claude Desktop, Windsurf, OpenCode, and Codex with zero setup friction.</p>
+                <p>Connect directly from Cursor, Claude Desktop, Windsurf, or OpenCode over Server-Sent Events with a
+                    single config.</p>
             </div>
             <div class="feature-card">
-                <span class="feat-tag">Hybrid Search</span>
-                <div class="feat-icon"><i class="fa-solid fa-bolt"></i></div>
-                <h3>Verified Grounded Answers</h3>
-                <p>PostgreSQL full-text retrieval ranked by relevance with automatic multi-model fallback for reliable precision.</p>
+                <div class="feat-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h3>Grounded Retrieval</h3>
+                <p>PostgreSQL full-text and fuzzy search ranked by relevance, backed by official university documents
+                    and schedules.</p>
             </div>
         </section>
 
@@ -172,7 +215,7 @@
                     <p>Gandhinagar, Gujarat</p>
                 </div>
                 <div class="footer-links" style="display: flex; flex-direction: column; gap: 12px; text-align: right;">
-                    <a href="https://github.com/Piyushtanwani/mcp-server" target="_blank"
+                    <a href="https://github.com/Piyushtanwani/campusQuery" target="_blank"
                         style="color: #cccccc; text-decoration: none; font-size: 14px; transition: color 0.2s;"
                         onmouseover="this.style.color='#ffffff'" onmouseout="this.style.color='#cccccc'">About Us</a>
                     <a href="/setup-guide"
@@ -234,8 +277,8 @@
     </script>
     <style>
         .cursor {
-            color: #38bdf8;
-            font-weight: 300;
+            color: #0f766e;
+            font-weight: 400;
             animation: blink 1s step-end infinite;
         }
 

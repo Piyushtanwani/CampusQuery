@@ -94,14 +94,15 @@
 
 /* Profile Header Card */
 .profile-header-card {
-    background: linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #06b6d4 100%);
-    border-radius: 16px;
-    padding: 40px;
+    background: #18181b;
+    border-radius: 12px;
+    padding: 36px;
     display: flex;
     align-items: center;
     gap: 32px;
     color: white;
-    box-shadow: 0 12px 28px rgba(79, 70, 229, 0.22);
+    border: 1px solid #27272a;
+    border-top: 3px solid #0f766e;
     position: relative;
     overflow: hidden;
 }
@@ -252,7 +253,7 @@
 .quick-action-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 16px var(--shadow-color);
-    border-color: #4f46e5;
+    border-color: #0f766e;
 }
 
 [data-theme="dark"] .quick-action-card:hover {
@@ -373,7 +374,7 @@
 }
 
 .chat-fallback-btn {
-    background: linear-gradient(135deg, #4338ca 0%, #6366f1 100%);
+    background: #0f766e;
     color: white;
     border: none;
     padding: 10px 20px;
@@ -382,13 +383,13 @@
     font-weight: 600;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
 }
 
 .chat-fallback-btn:hover {
-    background: linear-gradient(135deg, #3730a3 0%, #4f46e5 100%);
+    background: #115e59;
     transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.45);
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.45);
 }
 
 .chat-fallback-btn:hover {

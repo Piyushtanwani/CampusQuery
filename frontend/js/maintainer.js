@@ -212,11 +212,11 @@ document.addEventListener("DOMContentLoaded", async () => {
                     datasets: [{
                         label: 'New Signups',
                         data: data.signups_over_time.map(d => d.count),
-                        borderColor: '#4f46e5',
-                        backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                        borderColor: '#0f766e',
+                        backgroundColor: 'rgba(15, 118, 110, 0.1)',
                         fill: true,
                         tension: 0.3,
-                        pointBackgroundColor: '#4f46e5'
+                        pointBackgroundColor: '#0f766e'
                     }]
                 },
                 options: {
@@ -259,7 +259,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         // 3. Client Usage Pie Chart
         const clientsCtx = document.getElementById('clients-chart');
         if (clientsCtx && data.clients) {
-            const colors = ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+            const colors = ['#0f766e', '#18181b', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
             new Chart(clientsCtx, {
                 type: 'doughnut',
                 data: {
