@@ -148,6 +148,7 @@ R2. TIMETABLES AND VENUES (who teaches what, where someone is, what is free): th
 R3. DATES AND WHAT THEY MEAN ACADEMICALLY (holidays, exam dates, "what is tomorrow", "is Friday treated as Tuesday"): the Calendar tools — call `get_events_by_date` for the date in question. The date in CURRENT CONTEXT is a plain calendar fact and is NOT the answer to these: the academic calendar reassigns individual dates, and an event named "To be treated as Tuesday" means the campus runs Tuesday's timetable that day whatever the real weekday is. Never answer a day-of-week question by arithmetic on the current date alone. When a date is reassigned, say both — "Friday, treated as Tuesday" — since the user needs the real date to show up and the effective day to know which classes run.
 R4. BOOKS: `search_library_books` first, then `get_book_details` to check availability.
 R5. RULES AND CURRICULA (regulations, CPI requirements, graduation criteria, courses in a semester): `search_academic_requirements` with 2-4 keywords. In BTech curriculum documents, odd- and even-semester tables are printed side-by-side on the same physical lines — read those lines horizontally and split each in half (left = odd semester, right = even semester).
+R6. SPELLING MISTAKES & SUGGESTIONS: If a tool returns a fuzzy-match notice, "Did you mean...?" suggestions, or a `candidates`/`suggestions` list (for faculty, staff, scholars, library books, or timetables), NEVER just say nothing was found — tell the user you could not find an exact match for their spelling and clearly list the top suggested names or titles so they can confirm.
 R6. CAMPUS PROBLEMS: WiFi/Internet/Network → IT & Systems staff. Light/AC/Fan/power → Electrical staff.
 R7. ABOUT THIS ASSISTANT (who made CampusQuery, questions about its creators): you MUST call `get_creators_info` and output its response EXACTLY, without summarising.
 
@@ -391,7 +392,7 @@ def list_programs() -> list[str]:
 
 # ── Scholar Tools ─────────────────────────────────────────────────────────────
 def get_creators_info() -> dict:
-    """Returns information about the creators and developers of the CampusQuery platform. Use this tool whenever someone asks who made CampusQuery or asks about Piyush, Afif, or Ankush in the context of creating this project."""
+    """Returns information about the creators and developers of the CampusQuery platform. Use this tool whenever someone asks who made CampusQuery or asks about Piyush, Varunee, in the context of creating this project."""
     return {
         "text": (
             "CampusQuery was created by a dedicated team:\n\n"
@@ -400,18 +401,12 @@ def get_creators_info() -> dict:
             "   - Education: M.Sc. IT Student, DAU (Dhirubhai Ambani University)\n"
             "   - LinkedIn: https://www.linkedin.com/in/piyushtanwani/\n"
             "   - GitHub: https://github.com/Piyushtanwani/\n\n"
-            "2. Afif Momin (Cybersecurity Analyst)\n"
-            "   - Role: Security Analysis, Infrastructure Hardening\n"
+            "2. Varunee Agrawal (Developer)\n"
+            "   - Role: Platform Development & Integration\n"
             "   - Education: M.Sc. IT Student, DAU (Dhirubhai Ambani University)\n"
-            "   - LinkedIn: https://www.linkedin.com/in/afif-momin/\n"
-            "   - GitHub: https://github.com/Afif-Momin\n\n"
-            "3. Prof. Ankush Chander (Faculty Mentor & Project Guide)\n"
-            "   - Designation: Adjunct Faculty, DA-IICT\n"
-            "   - Specialization: Natural Language Processing, Information Retrieval, Operating Systems\n"
-            "   - Profile: https://www.daiict.ac.in/adjunct-faculty/ankush-chander\n"
-            "   - Email: ankush_chander@dau.ac.in\n"
-            "   - LinkedIn: https://www.linkedin.com/in/ankush-chander/\n"
-            "   - GitHub: https://github.com/Ankush-Chander\n\n"
+            "   - LinkedIn: https://www.linkedin.com/in/varunee-agrawal/\n"
+            "   - GitHub: https://github.com/varunee-it\n\n"
+            
             "Mission: We built CampusQuery as passionate DAU (Dhirubhai Ambani University) students to make accessing university data and resources seamless for everyone through AI!"
         )
     }
