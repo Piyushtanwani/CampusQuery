@@ -104,9 +104,9 @@ def build_caller_context(identity: CallerIdentity) -> str:
             out.append(f"Their PERSONALIZED schedule (including electives and overrides): {sched_str}")
             out.append("Use this personalized schedule if they ask about their own timetable, instead of calling get_program_timetable.")
         else:
-            out.append("Their personalized schedule is currently empty.")
+            out.append("Their personalized schedule is currently empty (elective choices are not recorded yet; mention this caveat if they ask about electives or courses).")
     except Exception as e:
-        out.append(f"Could not load personalized schedule. {e}")
+        out.append(f"Could not load personalized schedule (elective choices are not recorded yet). {e}")
         
     return "\n".join(out)
 
