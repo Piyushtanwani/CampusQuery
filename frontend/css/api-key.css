@@ -9,28 +9,28 @@
 
 /* ═══════════════════ SETUP WIZARD CSS ═══════════════════ */
 :root {
-  --setup-navy: #123a63;
-  --setup-navy-soft: #eaf1f8;
-  --setup-ink: #1c2530;
-  --setup-muted: #5f6b78;
-  --setup-faint: #8a95a1;
-  --setup-line: #e3e8ee;
-  --setup-bg: #f4f6f9;
+  --setup-navy: #18181b;
+  --setup-navy-soft: #f4f4f5;
+  --setup-ink: #18181b;
+  --setup-muted: #52525b;
+  --setup-faint: #71717a;
+  --setup-line: #e4e4e7;
+  --setup-bg: #fafaf9;
   --setup-card: #ffffff;
-  --setup-accent: #1d6ae0;
-  --setup-accent-soft: #e7f0fe;
-  --setup-good: #0f8a5f;
-  --setup-good-soft: #e3f5ec;
+  --setup-accent: #0f766e;
+  --setup-accent-soft: rgba(15, 118, 110, 0.08);
+  --setup-good: #0f766e;
+  --setup-good-soft: #e6f4f1;
   --setup-warn: #9a6a00;
   --setup-warn-soft: #fcf3e1;
   --setup-radius: 10px;
-  --setup-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  --setup-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 
 .setup-page {
   max-width: 760px;
   margin: 0 auto;
-  padding: 32px 20px 80px;
+  padding: 24px 20px 80px;
   width: 100%;
   color: var(--setup-ink);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -44,31 +44,31 @@
   gap: 16px;
   align-items: center;
   padding-bottom: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid var(--setup-line);
   margin-bottom: 26px;
 }
 .setup-hero .setup-glyph {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #ffffff 0%, #e0e7ff 100%);
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--setup-line);
   color: #0f766e;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-size: 24px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+  font-size: 22px;
 }
 .setup-hero h1 {
   margin: 0;
   font-size: 26px;
-  letter-spacing: -.4px;
-  color: #ffffff;
+  letter-spacing: -0.03em;
+  color: #18181b;
 }
 .setup-hero p {
-  margin: 2px 0 0;
-  color: rgba(255, 255, 255, 0.7);
+  margin: 3px 0 0;
+  color: #52525b;
   font-size: 14px;
 }
 
