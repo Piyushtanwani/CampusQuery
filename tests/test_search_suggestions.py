@@ -44,7 +44,8 @@ class TestNameMatchingSuggestions:
         assert "WHERE %s <%% name" in scholars_sql
 
         tt_sql = " ".join(_similarity_sql("timetables").split())
-        assert "SELECT DISTINCT faculty_name FROM timetables" in tt_sql
+        assert "SELECT faculty_name FROM timetables" in tt_sql
+        assert "GROUP BY faculty_name" in tt_sql
         assert "WHERE %s <%% faculty_name" in tt_sql
 
     def test_suggest_similar_names_rejects_unwhitelisted_table(self):

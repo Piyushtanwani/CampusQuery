@@ -97,16 +97,16 @@ def _similarity_sql(table: str) -> str:
             f"Expected one of {_ALLOWED_TABLES}."
         )
     col = _TABLE_NAME_COLUMNS[table]
-    distinct_kw = "DISTINCT " if table == "timetables" else ""
+    group_by_sql = f"\n        GROUP BY {col}" if table == "timetables" else ""
     # `%s <%% name` (the word_similarity operator) rather than a bare function
     # call in WHERE, so the GIN trigram index on name is usable. Ties are
     # common on a single shared token ("Chandar" ties three names at 0.625),
     # so ordering falls through to full-string similarity and then name for a
     # deterministic winner.
     return f"""
-        SELECT {distinct_kw}{col}
+        SELECT {col}
         FROM {table}
-        WHERE %s <%% {col}
+        WHERE %s <%% {col}{group_by_sql}
         ORDER BY word_similarity(%s, {col}) DESC,
                  similarity(%s, {col}) DESC,
                  {col} ASC
@@ -215,7 +215,7 @@ def suggest_similar_names(
         return []
 
     col = _TABLE_NAME_COLUMNS[table]
-    distinct_kw = "DISTINCT " if table == "timetables" else ""
+    group_by_sql = f"\n        GROUP BY {col}" if table == "timetables" else ""
     tokens = [t for t in re.findall(r"[a-z0-9]+", cleaned.lower()) if len(t) >= 3][:4]
 
     # Single-token queries reuse the standard similarity path directly.
@@ -236,9 +236,9 @@ def suggest_similar_names(
     score_sql = " + ".join(score_terms)
 
     sql = f"""
-        SELECT {distinct_kw}{col}
+        SELECT {col}
         FROM {table}
-        WHERE {where_sql}
+        WHERE {where_sql}{group_by_sql}
         ORDER BY ({score_sql}) DESC,
                  similarity(%s, {col}) DESC,
                  {col} ASC
